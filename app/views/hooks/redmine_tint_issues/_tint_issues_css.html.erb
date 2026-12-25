@@ -34,6 +34,14 @@ table.list tbody tr.ancient:nth-child(even)        { background-color:<%= rti_li
 table.list tbody tr.ancient:nth-child(odd):hover   { background-color:<%= rti_contrast_css_color( Setting['plugin_redmine_tint_issues']['ancient_issue_age_color']) %>; }
 table.list tbody tr.ancient:nth-child(even):hover  { background-color:<%= rti_contrast_css_color( Setting['plugin_redmine_tint_issues']['ancient_issue_age_color']) %>; }
 
+/* dark text on a light tint, also in a dark theme; the hover colors are always light */
+<%- %w(current old older veryold ancient).each do |age| -%>
+<%- if rti_contrast_css_color(Setting['plugin_redmine_tint_issues']["#{age}_issue_age_color"]) == 'orange' -%>
+table.list tbody tr.<%= age %>:not(.context-menu-selection),
+<%- end -%>
+table.list tbody tr.<%= age %>:not(.context-menu-selection):hover { color-scheme:light; color:#212529; }
+<%- end -%>
+
 /* hasduedate */
 table.list tbody tr:nth-child(odd).hasduedate,
 table.list tbody tr:nth-child(even).hasduedate {

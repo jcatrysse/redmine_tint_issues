@@ -21,6 +21,18 @@ class TintIssuesSettingsTest < Redmine::ControllerTest
     assert_no_match(/redmine_tint_issues\.css/, response.body)
   end
 
+  test "rows with a light tint get dark text, rows with a dark tint only while hovered" do
+    with_settings 'plugin_redmine_tint_issues' => {'current_issue_age_color' => '#fff3bf', 'old_issue_age_color' => '#203040'} do
+      get :plugin, :params => {:id => 'redmine_tint_issues'}
+    end
+    assert_response :success
+    css = css_select('head style').map(&:text).join
+    hover = ':not(.context-menu-selection):hover { color-scheme:light; color:#212529; }'
+    assert_includes css, "\ntable.list tbody tr.current:not(.context-menu-selection),\ntable.list tbody tr.current#{hover}\n"
+    assert_includes css, "\ntable.list tbody tr.old#{hover}\n"
+    assert_not_includes css, "\ntable.list tbody tr.old:not(.context-menu-selection),\n"
+  end
+
   test "settings page needs an administrator" do
     @request.session[:user_id] = 2
     get :plugin, :params => {:id => 'redmine_tint_issues'}
