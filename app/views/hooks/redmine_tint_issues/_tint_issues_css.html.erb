@@ -42,7 +42,9 @@ table.list tbody tr.<%= age %>:not(.context-menu-selection),
 table.list tbody tr.<%= age %>:not(.context-menu-selection):hover { color-scheme:light; color:#212529; }
 <%- end -%>
 
+/* a border without a color would be drawn in the text color */
 /* hasduedate */
+<%- if Setting['plugin_redmine_tint_issues']['hasduedate_color'].present? -%>
 table.list tbody tr:nth-child(odd).hasduedate,
 table.list tbody tr:nth-child(even).hasduedate {
     border-left-style: solid;
@@ -53,8 +55,10 @@ table.list tbody tr:nth-child(even).hasduedate {
     border-right-color:<%= Setting['plugin_redmine_tint_issues']['hasduedate_color'] %>;
     border-collapse: separate;
 }
+<%- end -%>
     
 /* due */
+<%- if Setting['plugin_redmine_tint_issues']['due_since_color'].present? -%>
 table.list tbody tr:nth-child(odd).due,
 table.list tbody tr:nth-child(even).due {
     border-left-style: solid;
@@ -65,8 +69,10 @@ table.list tbody tr:nth-child(even).due {
     border-right-color: <%= Setting['plugin_redmine_tint_issues']['due_since_color'] %>;
     border-collapse: separate;
 }
+<%- end -%>
     
 /* moredue */
+<%- if Setting['plugin_redmine_tint_issues']['moredue_since_color'].present? -%>
 table.list tbody tr:nth-child(odd).moredue,
 table.list tbody tr:nth-child(even).moredue {
     border-left-style: solid;
@@ -77,8 +83,10 @@ table.list tbody tr:nth-child(even).moredue {
     border-right-color: <%= Setting['plugin_redmine_tint_issues']['moredue_since_color'] %>;
     border-collapse: separate;
 }
+<%- end -%>
     
 /* verydue */
+<%- if Setting['plugin_redmine_tint_issues']['verydue_since_color'].present? -%>
 table.list tbody tr:nth-child(odd).verydue,
 table.list tbody tr:nth-child(even).verydue {
     border-left-style: solid;
@@ -89,8 +97,10 @@ table.list tbody tr:nth-child(even).verydue {
     border-right-color: <%= Setting['plugin_redmine_tint_issues']['verydue_since_color'] %>;
     border-collapse: separate;
 }
+<%- end -%>
     
 /* overdue */
+<%- if Setting['plugin_redmine_tint_issues']['overdue_color'].present? -%>
 table.list tbody tr:nth-child(odd).overdue,
 table.list tbody tr:nth-child(even).overdue {
     border-left-style: solid;
@@ -101,5 +111,6 @@ table.list tbody tr:nth-child(even).overdue {
     border-right-color: <%= Setting['plugin_redmine_tint_issues']['overdue_color'] %>;
     border-collapse: separate;
 }
+<%- end -%>
 </style>
 <%- end %>

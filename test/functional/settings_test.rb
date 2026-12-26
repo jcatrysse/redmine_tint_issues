@@ -33,6 +33,16 @@ class TintIssuesSettingsTest < Redmine::ControllerTest
     assert_not_includes css, "\ntable.list tbody tr.old:not(.context-menu-selection),\n"
   end
 
+  test "rows get a due border only when its color is set" do
+    with_settings 'plugin_redmine_tint_issues' => {'overdue_color' => '#ff0000', 'due_since_color' => ''} do
+      get :plugin, :params => {:id => 'redmine_tint_issues'}
+    end
+    assert_response :success
+    css = css_select('head style').map(&:text).join
+    assert_includes css, "border-left-color: #ff0000;"
+    assert_equal 1, css.scan('border-left-style: solid').size
+  end
+
   test "settings page needs an administrator" do
     @request.session[:user_id] = 2
     get :plugin, :params => {:id => 'redmine_tint_issues'}
