@@ -33,6 +33,28 @@ class TintIssuesSettingsTest < Redmine::ControllerTest
     assert_not_includes css, "\ntable.list tbody tr.old:not(.context-menu-selection),\n"
   end
 
+  test "links take the text color wherever a tint sets it" do
+    with_settings 'plugin_redmine_tint_issues' => {'current_issue_age_color' => '#fff3bf', 'old_issue_age_color' => '#203040'} do
+      get :plugin, :params => {:id => 'redmine_tint_issues'}
+    end
+    assert_response :success
+    css = css_select('head style').map(&:text).join
+    hover = ':not(.context-menu-selection):hover a { color:inherit; }'
+    assert_includes css, "\ntable.list tbody tr.current:not(.context-menu-selection) a,\ntable.list tbody tr.current#{hover}\n"
+    assert_includes css, "\ntable.list tbody tr.old#{hover}\n"
+    assert_not_includes css, "\ntable.list tbody tr.old:not(.context-menu-selection) a,\n"
+  end
+
+  test "rows are tinted only when the color is set" do
+    with_settings 'plugin_redmine_tint_issues' => {'current_issue_age_color' => '', 'older_issue_age_color' => '#ffcc99'} do
+      get :plugin, :params => {:id => 'redmine_tint_issues'}
+    end
+    assert_response :success
+    css = css_select('head style').map(&:text).join
+    assert_includes css, 'tr.older:nth-child(odd)           { background-color:#ffcc99; }'
+    assert_equal %w(older), css.scan(/tbody tr\.(current|old|older|veryold|ancient)\b/).flatten.uniq
+  end
+
   test "rows get a due border only when its color is set" do
     with_settings 'plugin_redmine_tint_issues' => {'overdue_color' => '#ff0000', 'due_since_color' => ''} do
       get :plugin, :params => {:id => 'redmine_tint_issues'}
