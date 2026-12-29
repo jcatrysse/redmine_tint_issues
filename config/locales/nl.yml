@@ -1,6 +1,7 @@
 # Dutch strings go here for Rails i18n
 nl:
   project_module_redmine_tint_issues: Issues kleuren
+  permission_view_issue_tint: Kleur van issues bekijken
   redmine_tint_issues:
     settings_label_assigned_issues: toegewezen issues
     settings_label_current_issue_age: "'huidige issues' zijn jonger dan"

@@ -21,6 +21,7 @@
 
 fr:
   project_module_redmine_tint_issues:    Colorer les demandes
+  permission_view_issue_tint: Voir la couleur des demandes
   
   redmine_tint_issues:
     settings_label_assigned_issues:      demandes attribuées

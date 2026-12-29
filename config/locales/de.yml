@@ -21,6 +21,7 @@
 
 de:
   project_module_redmine_tint_issues:    Tickets einfärben
+  permission_view_issue_tint: Farbe der Tickets ansehen
   
   redmine_tint_issues:
     settings_label_assigned_issues:      'zugewiesene Tickets'

@@ -16,6 +16,10 @@ class TranslationsTest < ActiveSupport::TestCase
     assert_equal({}, wrong.reject { |_, keys| keys.empty? })
   end
 
+  def test_the_permission_has_a_text
+    assert_equal 'View issue tint', ::I18n.t(:permission_view_issue_tint, locale: :en)
+  end
+
   OTHER_WORDS.each do |locale, words|
     define_method("test_#{locale}_uses_one_word_for_every_term") do
       assert_empty texts(locale).select { |_, text| text.match?(words) }

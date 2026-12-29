@@ -21,6 +21,7 @@
 
 en:
   project_module_redmine_tint_issues:    'Tint Issues'
+  permission_view_issue_tint: View issue tint
   
   redmine_tint_issues:
     settings_label_assigned_issues:      "assigned issues"
