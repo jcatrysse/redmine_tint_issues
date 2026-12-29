@@ -4,11 +4,22 @@ require File.expand_path('../../../../test/test_helper', __dir__)
 
 # The texts of the languages that are kept complete
 class TranslationsTest < ActiveSupport::TestCase
+  # Words that are not the term of Redmine, or not the term the other texts use
+  OTHER_WORDS = {
+    'fr' => /\bun demande\b|demandes (attribués|actuels)|anciens demandes|Tint/,
+    'de' => /Tint/
+  }.freeze
   LANGUAGES = %w[nl fr de].freeze
 
   def test_the_languages_have_every_english_text_with_its_interpolations
     wrong = LANGUAGES.index_with { |locale| differences(texts('en'), texts(locale)) }
     assert_equal({}, wrong.reject { |_, keys| keys.empty? })
+  end
+
+  OTHER_WORDS.each do |locale, words|
+    define_method("test_#{locale}_uses_one_word_for_every_term") do
+      assert_empty texts(locale).select { |_, text| text.match?(words) }
+    end
   end
 
   private

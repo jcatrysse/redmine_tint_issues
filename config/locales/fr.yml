@@ -20,15 +20,15 @@
 #
 
 fr:
-  project_module_redmine_tint_issues:    "Tint Issues"
+  project_module_redmine_tint_issues:    Colorer les demandes
   
   redmine_tint_issues:
-    settings_label_assigned_issues:      'demandes attribués'
+    settings_label_assigned_issues:      demandes attribuées
                                          
-    settings_label_current_issue_age:    '"les demandes actuels" sont plus récents que'
-    settings_label_old_issue_age:        '"anciens demandes" sont plus récents que anciens demandes'
-    settings_label_older_issue_age:      'les "anciens demandes" sont plus récents que les anciens demandes'
-    settings_label_veryold_issue_age:    '"demandes très anciens" sont plus récents que'
+    settings_label_current_issue_age:    '"les demandes actuelles" sont plus récentes que'
+    settings_label_old_issue_age:        '"les anciennes demandes" sont plus récentes que'
+    settings_label_older_issue_age:      '"les demandes plus anciennes" sont plus récentes que'
+    settings_label_veryold_issue_age:    '"les demandes très anciennes" sont plus récentes que'
     settings_label_ancient_issue_age:    'demandes "historiques"'
                                          
     settings_label_hours:                'heures'
@@ -45,6 +45,6 @@ fr:
                                          
     label_issue_age_base:                "Base de détermination de l'âge"
     label_age_by_creation_date:          "Âge en fonction de la date de placement"
-    help_settings_age_by_creation_date:  "Calculer l'âge d'un demande uniquement en fonction de la date de placement"
+    help_settings_age_by_creation_date:  Calculer l'âge d'une demande uniquement en fonction de la date de placement
     label_age_by_update_date:            "Âge en fonction de la date de mise à jour"
-    help_settings_age_by_update_date:    "Calcule l'âge d'un demande en fonction de la dernière date de mise à jour"
+    help_settings_age_by_update_date:    Calcule l'âge d'une demande en fonction de la dernière date de mise à jour

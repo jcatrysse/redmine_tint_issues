@@ -20,7 +20,7 @@
 #
 
 de:
-  project_module_redmine_tint_issues:    "Tint Issues"
+  project_module_redmine_tint_issues:    Tickets einfärben
   
   redmine_tint_issues:
     settings_label_assigned_issues:      'zugewiesene Tickets'
