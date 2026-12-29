@@ -1,0 +1,25 @@
+# Dutch strings go here for Rails i18n
+nl:
+  project_module_redmine_tint_issues: Issues kleuren
+  redmine_tint_issues:
+    settings_label_assigned_issues: toegewezen issues
+    settings_label_current_issue_age: "'huidige issues' zijn jonger dan"
+    settings_label_old_issue_age: "'oude issues' zijn jonger dan"
+    settings_label_older_issue_age: "'oudere issues' zijn jonger dan"
+    settings_label_veryold_issue_age: "'zeer oude issues' zijn jonger dan"
+    settings_label_ancient_issue_age: "'stokoude' issues"
+    settings_label_hours: uren
+    settings_label_days: dagen
+    settings_label_weeks: weken
+    settings_label_months: maanden
+    settings_label_hasduedate: heeft een verwachte einddatum
+    settings_label_due: "'bijna te laat' is dichterbij dan"
+    settings_label_moredue: "'dringender' is dichterbij dan"
+    settings_label_verydue: "'zeer dringend' is dichterbij dan"
+    settings_label_overdue: te laat
+    settings_label_nochoice: geen keuze mogelijk
+    label_issue_age_base: Leeftijd van issues bepalen op basis van
+    label_age_by_creation_date: Leeftijd volgens aanmaakdatum
+    help_settings_age_by_creation_date: De leeftijd van een issue berekenen vanaf de aanmaakdatum.
+    label_age_by_update_date: Leeftijd volgens wijzigingsdatum
+    help_settings_age_by_update_date: De leeftijd van een issue berekenen vanaf de laatste wijziging.
