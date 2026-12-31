@@ -1,16 +1,28 @@
-<table class="list issues">
+<%= content_for :header_tags do -%>
+<style>
+/* on a phone: the name on a line of its own, its fields below it */
+@media screen and (max-width: 899px) {
+    table.tint-settings, table.tint-settings tbody { display: block; }
+    table.tint-settings tr { display: flex; flex-wrap: wrap; }
+    table.tint-settings td { box-sizing: border-box; border: none; }
+    table.tint-settings td:first-child { flex: 0 0 100%; }
+    table.tint-settings td :is(input, select) { max-width: 100%; }
+}
+</style>
+<%- end %>
+<table class="list issues tint-settings">
   <tr class="issue current">
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <b><%= l('redmine_tint_issues.settings_label_current_issue_age') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[current_issue_age]', settings['current_issue_age'] %>
+          <%= text_field_tag 'settings[current_issue_age]', settings['current_issue_age'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[current_issue_age_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['current_issue_age_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[current_issue_age_color]', settings['current_issue_age_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[current_issue_age_color]', settings['current_issue_age_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue old">
@@ -18,13 +30,13 @@
           <b><%= l('redmine_tint_issues.settings_label_old_issue_age') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[old_issue_age]', settings['old_issue_age'] %>
+          <%= text_field_tag 'settings[old_issue_age]', settings['old_issue_age'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[old_issue_age_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['old_issue_age_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[old_issue_age_color]', settings['old_issue_age_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[old_issue_age_color]', settings['old_issue_age_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue older">
@@ -32,13 +44,13 @@
           <b><%= l('redmine_tint_issues.settings_label_older_issue_age') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[older_issue_age]', settings['older_issue_age'] %>
+          <%= text_field_tag 'settings[older_issue_age]', settings['older_issue_age'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[older_issue_age_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['older_issue_age_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[older_issue_age_color]', settings['older_issue_age_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[older_issue_age_color]', settings['older_issue_age_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue veryold">
@@ -46,13 +58,13 @@
           <b><%= l('redmine_tint_issues.settings_label_veryold_issue_age') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[veryold_issue_age]', settings['veryold_issue_age'] %>
+          <%= text_field_tag 'settings[veryold_issue_age]', settings['veryold_issue_age'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[veryold_issue_age_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['veryold_issue_age_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[veryold_issue_age_color]', settings['veryold_issue_age_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[veryold_issue_age_color]', settings['veryold_issue_age_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue ancient">
@@ -65,12 +77,12 @@
       <td align="left" width="33%" style="text-align:left;width:33%;">
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[ancient_issue_age_color]', settings['ancient_issue_age_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[ancient_issue_age_color]', settings['ancient_issue_age_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
 </table>
 
-<table class="list issues">
+<table class="list issues tint-settings">
   <tr class="issue hasduedate">
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <b><%= l('redmine_tint_issues.settings_label_hasduedate') %>:</b>
@@ -81,7 +93,7 @@
       <td align="left" width="33%" style="text-align:left;width:33%;">
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[hasduedate_color]', settings['hasduedate_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[hasduedate_color]', settings['hasduedate_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue due">
@@ -89,13 +101,13 @@
           <b><%= l('redmine_tint_issues.settings_label_due') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[due_since]', settings['due_since'] %>
+          <%= text_field_tag 'settings[due_since]', settings['due_since'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[due_since_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['due_since_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[due_since_color]', settings['due_since_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[due_since_color]', settings['due_since_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue moredue">
@@ -103,13 +115,13 @@
           <b><%= l('redmine_tint_issues.settings_label_moredue') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[moredue_since]', settings['moredue_since'] %>
+          <%= text_field_tag 'settings[moredue_since]', settings['moredue_since'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[moredue_since_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['moredue_since_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[moredue_since_color]', settings['moredue_since_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[moredue_since_color]', settings['moredue_since_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue verydue">
@@ -117,13 +129,13 @@
           <b><%= l('redmine_tint_issues.settings_label_verydue') %>:</b>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[verydue_since]', settings['verydue_since'] %>
+          <%= text_field_tag 'settings[verydue_since]', settings['verydue_since'], :size => 4 %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
           <%= select_tag 'settings[verydue_since_epoch]', options_for_select([['', ""], ["#{l('redmine_tint_issues.settings_label_hours')}", "hours"], ["#{l('redmine_tint_issues.settings_label_days')}", "days"], ["#{l('redmine_tint_issues.settings_label_weeks')}", "weeks"], ["#{l('redmine_tint_issues.settings_label_months')}", "months"] ], settings['verydue_since_epoch']) %>
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[verydue_since_color]', settings['verydue_since_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[verydue_since_color]', settings['verydue_since_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
   <tr class="issue overdue">
@@ -136,7 +148,7 @@
       <td align="left" width="33%" style="text-align:left;width:33%;">
       </td>
       <td align="left" width="33%" style="text-align:left;width:33%;">
-          <%= text_field_tag 'settings[overdue_color]', settings['overdue_color'], :class => "color {hash:true}" %>
+          <%= text_field_tag 'settings[overdue_color]', settings['overdue_color'], :size => 8, :class => "color {hash:true,required:false}" %>
       </td>
   </tr>
 </table>

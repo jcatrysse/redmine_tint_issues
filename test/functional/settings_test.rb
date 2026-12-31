@@ -21,6 +21,24 @@ class TintIssuesSettingsTest < Redmine::ControllerTest
     assert_no_match(/redmine_tint_issues\.css/, response.body)
   end
 
+  # The picker fills a required field with #FFFFFF: a white field in a dark theme, and a white tint after a save
+  test "a color that is not set stays empty" do
+    get :plugin, :params => {:id => 'redmine_tint_issues'}
+    assert_response :success
+    fields = css_select('input.color')
+    assert_equal 10, fields.size
+    assert_equal ['color {hash:true,required:false}'], fields.pluck('class').uniq
+  end
+
+  test "the fields are as wide as what they hold, and stand below their name on a phone" do
+    get :plugin, :params => {:id => 'redmine_tint_issues'}
+    assert_response :success
+    assert_select 'table.tint-settings', 2
+    assert_equal ['4'], css_select('table.tint-settings input[name$="_age]"], table.tint-settings input[name$="_since]"]').pluck('size').uniq
+    assert_equal ['8'], css_select('input.color').pluck('size').uniq
+    assert_match(/table\.tint-settings tr \{ display: flex/, css_select('head style').map(&:text).join)
+  end
+
   test "rows with a light tint get dark text, rows with a dark tint only while hovered" do
     with_settings 'plugin_redmine_tint_issues' => {'current_issue_age_color' => '#fff3bf', 'old_issue_age_color' => '#203040'} do
       get :plugin, :params => {:id => 'redmine_tint_issues'}
